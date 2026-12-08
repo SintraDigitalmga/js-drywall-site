@@ -1,0 +1,373 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0B0D12;color:#F2F3F5}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>JS Drywall e Tapumes</title>
+<meta name="description" content="Drywall, forro e tapumes para obras em Maringá e região. Peça seu orçamento pelo WhatsApp.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JS Drywall e Tapumes | Maringá">
+<meta property="og:description" content="Drywall, forro e tapumes para obras e lojas em Maringá e região. Orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#0B0D12">
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: visual escuro e marcado: fundo quase preto, faixas em marinho e laranja forte nos destaques; a linha de nível com a bolha laranja separa e assina cada seção. */
+:root {
+  --preto: #0B0D12;
+  --grafite: #1B1F27;
+  --laranja: #F37021;
+  --gesso: #F5F3EE;
+  --bg: var(--preto);
+  --surface: #151A24;
+  --fg: #F2F3F5;
+  --suave: #A3ABBA;
+  --linha: #262D3B;
+  --laranja-txt: var(--laranja);
+  --band: #171A21;
+  --band-fg: var(--gesso);
+  --band-soft: #B8BEC9;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", Arial, sans-serif;
+  --wrap: 1180px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--preto); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.95; margin: 0; text-wrap: balance; letter-spacing: 0.005em; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--laranja-txt); }
+.band .eyebrow { color: var(--laranja); }
+
+/* nível */
+.nivel { display: flex; align-items: center; width: 100%; max-width: 220px; height: 14px; }
+.nivel i { flex: 1; height: 3px; background: currentColor; }
+.nivel b { width: 40px; height: 14px; border: 3px solid currentColor; border-radius: 999px; background: var(--laranja); }
+
+/* topo */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(11, 13, 18, 0.92); color: var(--fg); border-bottom: 1px solid var(--linha); backdrop-filter: blur(8px); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.logo { display: block; color: var(--gesso); }
+.logo img { display: block; height: 54px; width: auto; }
+.nav { display: flex; align-items: center; gap: 24px; font-weight: 500; font-size: 15px; }
+.nav a { text-decoration: none; opacity: 0.85; }
+.nav a:hover { opacity: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 2px; border: 0; font: 600 15px/1 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn-lar { background: var(--laranja); color: var(--preto); }
+.btn-lar:hover { background: #FF8236; }
+.btn-out { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px currentColor; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.top .btn { min-height: 44px; padding: 0 16px; }
+
+/* hero */
+.hero { background: var(--preto); color: var(--fg); padding-block: 80px 96px; position: relative; overflow: hidden; border-bottom: 6px solid var(--laranja); }
+.hero::after { content: ""; position: absolute; right: -8%; top: 0; bottom: 0; width: 42%; background: var(--grafite); border-left: 6px solid var(--laranja); transform: skewX(-12deg); z-index: 0; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.hero h1 { font-size: clamp(48px, 7.6vw, 96px); margin-top: 18px; }
+.hero h1 em { font-style: normal; color: var(--laranja); }
+.hero .lead { margin-top: 24px; font-size: 19px; color: var(--suave); max-width: 34em; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.ficha { background: rgba(11, 13, 18, 0.55); border: 1px solid rgba(245, 243, 238, 0.18); border-left: 6px solid var(--laranja); padding: 28px; display: grid; gap: 18px; margin: 0; color: var(--gesso); }
+.ficha dt { font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-soft); }
+.ficha dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+.ficha .row { padding-bottom: 18px; border-bottom: 1px solid rgba(245, 243, 238, 0.16); }
+.ficha .row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* seções */
+.sec { padding-block: 88px; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 44em; }
+.sec-head h2 { font-size: clamp(38px, 5vw, 60px); }
+.sec-head p { color: var(--suave); font-size: 18px; }
+.sec-head .nivel { color: var(--fg); margin-top: 6px; }
+.band .sec-head p { color: var(--band-soft); }
+.band .sec-head .nivel { color: var(--band-fg); }
+
+.servicos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.serv { background: var(--surface); border: 1px solid var(--linha); border-top: 4px solid var(--laranja); padding: 32px 28px; display: grid; gap: 14px; align-content: start; }
+.serv h3 { font-size: 34px; }
+.serv p { color: var(--suave); }
+.serv ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.serv li { display: flex; gap: 10px; align-items: baseline; font-weight: 500; }
+.serv li::before { content: ""; flex: none; width: 10px; height: 3px; background: var(--laranja); transform: translateY(-4px); }
+.serv .ico { width: 48px; height: 48px; color: var(--fg); }
+.sec + .sec:not(.band) { border-top: 1px solid var(--linha); }
+
+.band { background: var(--band); color: var(--band-fg); }
+.passos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: p; border-top: 3px solid var(--band-fg); }
+.passo { padding: 24px 24px 8px 0; display: grid; gap: 10px; align-content: start; position: relative; }
+.passo::before { counter-increment: p; content: counter(p); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 0.9; color: var(--laranja); }
+.passo h3 { font-size: 28px; }
+.passo p { color: var(--band-soft); font-size: 16px; }
+
+.publico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pub { border-top: 3px solid var(--laranja); padding-top: 20px; display: grid; gap: 10px; }
+.pub h3 { font-size: 30px; }
+.pub p { color: var(--suave); }
+
+.obras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filtro { min-height: 44px; padding: 0 18px; border-radius: 2px; border: 1px solid var(--linha); background: transparent; color: var(--fg); font: 600 14px/1 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--laranja); border-color: var(--laranja); color: var(--preto); }
+.foto { margin: 0; position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; border-radius: 6px; background: var(--surface); }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 14px; background: linear-gradient(to top, rgba(11, 13, 18, 0.88), rgba(11, 13, 18, 0)); color: #F2F3F5; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.foto figcaption b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--laranja); margin-bottom: 2px; }
+
+/* orçamento */
+.orc .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+.contatos { display: grid; gap: 18px; margin-top: 28px; }
+.contato { display: grid; gap: 2px; }
+.contato span { font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-soft); }
+.contato strong { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; user-select: all; }
+form { background: var(--surface); color: var(--fg); padding: 32px; display: grid; gap: 18px; border-radius: 4px; }
+.campo { display: grid; gap: 6px; }
+label { font-weight: 600; font-size: 14px; }
+input, select, textarea { width: 100%; font: 400 17px/1.4 var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--linha); border-radius: 2px; padding: 12px 14px; min-height: 48px; }
+textarea { min-height: 96px; resize: vertical; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.aviso { font-size: 14px; color: var(--suave); }
+.erro { font-size: 14px; color: #FDA29B; font-weight: 600; }
+
+footer { background: var(--preto); color: var(--suave); padding-block: 40px 96px; font-size: 15px; border-top: 6px solid var(--laranja); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+footer .logo img { height: 64px; }
+footer .logo { color: var(--gesso); }
+
+.zap { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: var(--laranja); color: var(--preto); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+.zap svg { width: 30px; height: 30px; }
+
+@media (max-width: 900px) {
+  .hero::after { width: 70%; right: -40%; opacity: 0.6; }
+  .nav .lnk { display: none; }
+  .hero .wrap, .orc .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .servicos, .publico { grid-template-columns: minmax(0, 1fr); }
+  .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .obras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .top .btn span { display: none; }
+  .logo img { height: 46px; }
+  .hero { padding-block: 48px 64px; }
+  .sec { padding-block: 64px; }
+  .passos { grid-template-columns: minmax(0, 1fr); }
+  .obras { grid-template-columns: minmax(0, 1fr); }
+  .duas { grid-template-columns: minmax(0, 1fr); }
+  form { padding: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .nav a { transition: background-color 0.15s, opacity 0.15s; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="JS Drywall e Tapumes, voltar ao início"><img src="/logo.svg" alt="" width="752" height="273"></a>
+    <nav class="nav" aria-label="Seções">
+      <a class="lnk" href="#servicos">Serviços</a>
+      <a class="lnk" href="#como-funciona">Como funciona</a>
+      <a class="lnk" href="#obras">Obras</a>
+      <a class="btn btn-lar js-zap" href="#orcamento"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Orçamento</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Maringá e região · PR</p>
+        <h1>Drywall, forro e tapume <em>no prumo</em> e no prazo da sua obra</h1>
+        <p class="lead">Paredes e divisórias em drywall, forros e tapumes para isolar o canteiro. Atendemos construtoras, engenheiros e quem está reformando.</p>
+        <div class="ctas">
+          <a class="btn btn-lar js-zap" href="#orcamento"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir orçamento</a>
+          <a class="btn btn-out" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+      <dl class="ficha" aria-label="Resumo">
+        <div class="row"><dt>Serviços</dt><dd>Drywall · Forro · Tapume</dd></div>
+        <div class="row"><dt>Atendimento</dt><dd>Maringá e região</dd></div>
+        <div class="row"><dt>Orçamento</dt><dd>Pelo WhatsApp</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Serviços</p>
+        <h2>O que a JS faz na sua obra</h2>
+        <div class="nivel" aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+      <div class="servicos">
+        <article class="serv">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="8" width="36" height="32"/><path d="M18 8v32M30 8v32"/><path d="M6 40h36" stroke="#F37021"/></svg>
+          <h3>Tapumes</h3>
+          <p>Fechamento de obras e de lojas em reforma, inclusive dentro de shopping, para isolar o espaço e manter a área do lado de fora limpa.</p>
+          <ul><li>Tapume para lojas em shopping</li><li>Portas de acesso no próprio tapume</li><li>Superfície lisa para receber adesivo da marca</li></ul>
+        </article>
+        <article class="serv">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 6v36M38 6v36M10 6h28M10 42h28"/><path d="M10 24h28" stroke="#F37021"/></svg>
+          <h3>Drywall</h3>
+          <p>Paredes e divisórias montadas a seco, sem quebra-quebra, prontas para receber massa e pintura.</p>
+          <ul><li>Divisórias para casas, salas e lojas</li><li>Placas para áreas secas e molhadas</li><li>Isolamento acústico com lã mineral</li></ul>
+        </article>
+        <article class="serv">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12h40"/><path d="M8 12v6h32v-6"/><circle cx="16" cy="28" r="3" stroke="#F37021"/><circle cx="32" cy="28" r="3" stroke="#F37021"/></svg>
+          <h3>Forro</h3>
+          <p>Forro de gesso e drywall com acabamento liso, rebaixos e recortes para a iluminação.</p>
+          <ul><li>Forro liso e rebaixado</li><li>Sancas e recortes para spots</li><li>Acabamento pronto para pintura</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do primeiro contato à obra pronta</h2>
+        <div class="nivel" aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+      <ol class="passos" role="list" style="list-style:none;margin:0;padding:0">
+        <li class="passo"><h3>Contato</h3><p>Você chama no WhatsApp e conta o que precisa: o serviço, a cidade e o tamanho da obra.</p></li>
+        <li class="passo"><h3>Medição</h3><p>Vamos até a obra para medir e entender o acesso, o prazo e o acabamento.</p></li>
+        <li class="passo"><h3>Orçamento</h3><p>Você recebe o orçamento por escrito, com material, mão de obra e prazo.</p></li>
+        <li class="passo"><h3>Execução</h3><p>A equipe executa no prazo combinado e entrega a obra limpa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="para-quem">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Para quem</p>
+        <h2>Quem a JS atende</h2>
+        <div class="nivel" aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+      <div class="publico">
+        <div class="pub"><h3>Construtoras</h3><p>Tapume para o canteiro e drywall em série, com cronograma alinhado ao da obra.</p></div>
+        <div class="pub"><h3>Engenheiros e arquitetos</h3><p>Execução fiel ao projeto, com medidas conferidas antes de começar.</p></div>
+        <div class="pub"><h3>Reformas</h3><p>Uma divisória nova ou um forro na sala, sem quebra-quebra e com pouca sujeira.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="obras">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Obras</p>
+        <h2>Trabalhos realizados</h2>
+        <div class="nivel" aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar obras">
+        <button type="button" class="filtro" data-f="todos" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-f="gesso" aria-pressed="false">Drywall e forro</button>
+        <button type="button" class="filtro" data-f="tapume" aria-pressed="false">Tapumes</button>
+      </div>
+      <div class="obras" id="galeria">
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-divisorias-escritorio.webp" alt="Divisórias de drywall em escritório, com vão para janela e porta" loading="lazy"><figcaption><b>Drywall</b>Divisórias de escritório</figcaption></figure>
+        <figure class="foto" data-cat="tapume"><img src="obras/obra-tapume-shopping-portas.webp" alt="Tapume branco fechando loja em shopping, com portas de acesso" loading="lazy"><figcaption><b>Tapume</b>Loja em shopping, com portas de acesso</figcaption></figure>
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-forro-luminaria.webp" alt="Forro de drywall com juntas tratadas e luminária embutida" loading="lazy"><figcaption><b>Forro</b>Forro com luminária embutida</figcaption></figure>
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-corredor-drywall.webp" alt="Corredor com paredes e forro em drywall" loading="lazy"><figcaption><b>Drywall</b>Paredes e forro de corredor</figcaption></figure>
+        <figure class="foto" data-cat="tapume"><img src="obras/obra-tapume-shopping-corredor.webp" alt="Tapume branco contínuo em corredor de shopping" loading="lazy"><figcaption><b>Tapume</b>Fechamento em corredor de shopping</figcaption></figure>
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-forro-residencia.webp" alt="Forro de drywall em residência com juntas tratadas" loading="lazy"><figcaption><b>Forro</b>Forro em residência</figcaption></figure>
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-paredes-drywall.webp" alt="Paredes de drywall com porta instalada" loading="lazy"><figcaption><b>Drywall</b>Paredes com porta instalada</figcaption></figure>
+        <figure class="foto" data-cat="tapume"><img src="obras/obra-tapume-shopping-fachada.webp" alt="Tapume em painéis brancos ao longo de fachada de lojas" loading="lazy"><figcaption><b>Tapume</b>Fachada de lojas em reforma</figcaption></figure>
+        <figure class="foto" data-cat="gesso"><img src="obras/obra-paredes-forro-spots.webp" alt="Paredes de drywall e forro com spots embutidos" loading="lazy"><figcaption><b>Drywall</b>Paredes e forro com spots</figcaption></figure>
+      </div>
+      <p class="aviso" style="margin-top:16px">Fotos durante a execução, na etapa de tratamento das juntas, antes da pintura.</p>
+    </div>
+  </section>
+
+  <section class="sec band orc" id="orcamento">
+    <div class="wrap">
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="eyebrow">Orçamento</p>
+          <h2>Peça seu orçamento</h2>
+          <div class="nivel" aria-hidden="true"><i></i><b></b><i></i></div>
+          <p>Preencha os campos e envie direto para o nosso WhatsApp. A resposta vem no mesmo número.</p>
+        </div>
+        <div class="contatos">
+          <div class="contato"><span>WhatsApp</span><strong>(44) 99952-4694</strong></div>
+          <div class="contato"><span>Atendimento</span><strong>Maringá e região</strong></div>
+        </div>
+      </div>
+      <form id="form-orc" novalidate>
+        <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+        <div class="duas">
+          <div class="campo"><label for="servico">Serviço</label>
+            <select id="servico" name="servico"><option>Tapume</option><option>Drywall</option><option>Forro</option><option>Mais de um serviço</option></select></div>
+          <div class="campo"><label for="cidade">Cidade da obra</label><input id="cidade" name="cidade" value="Maringá"></div>
+        </div>
+        <div class="campo"><label for="msg">Conte sobre a obra</label><textarea id="msg" name="msg" placeholder="Ex.: tapume para uma frente de 20 metros, obra começa em março."></textarea></div>
+        <p class="erro" id="erro" hidden>Escreva seu nome para enviar.</p>
+        <a class="btn btn-lar" id="enviar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</a>
+        <p class="aviso">O botão abre o WhatsApp com a mensagem pronta. É só tocar em enviar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="JS Drywall e Tapumes, voltar ao início"><img src="/logo.svg" alt="" width="752" height="273"></a>
+    <p>JS Drywall e Tapumes · Maringá, PR · (44) 99952-4694</p>
+  </div>
+</footer>
+
+<a class="zap js-zap" href="#orcamento" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<script>
+(function () {
+  var WHATS = "5544999524694"; // número com DDI e DDD, só dígitos
+  var base = "https://wa.me/" + WHATS;
+  var ola = "Olá! Vim pelo site da JS Drywall e Tapumes e quero um orçamento.";
+  document.querySelectorAll(".js-zap").forEach(function (a) {
+    a.href = base + "?text=" + encodeURIComponent(ola);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  var f = document.getElementById("form-orc");
+  var btn = document.getElementById("enviar");
+  var erro = document.getElementById("erro");
+  function montar() {
+    var nome = f.nome.value.trim();
+    var linhas = [
+      "Olá! Quero um orçamento.",
+      "Nome: " + (nome || "-"),
+      "Serviço: " + f.servico.value,
+      "Cidade: " + (f.cidade.value.trim() || "-")
+    ];
+    if (f.msg.value.trim()) linhas.push("Sobre a obra: " + f.msg.value.trim());
+    btn.href = base + "?text=" + encodeURIComponent(linhas.join("\n"));
+  }
+  f.addEventListener("input", function () { montar(); if (f.nome.value.trim()) erro.hidden = true; });
+  f.addEventListener("submit", function (e) { e.preventDefault(); });
+  btn.addEventListener("click", function (e) {
+    if (!f.nome.value.trim()) { e.preventDefault(); erro.hidden = false; f.nome.focus(); }
+  });
+  montar();
+
+  var botoes = document.querySelectorAll(".filtro");
+  var fotos = document.querySelectorAll("#galeria .foto");
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      botoes.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fotos.forEach(function (el) { el.hidden = !(f === "todos" || el.getAttribute("data-cat") === f); });
+    });
+  });
+})();
+</script>
+
+</body></html>
